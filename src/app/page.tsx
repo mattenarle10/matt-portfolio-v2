@@ -12,24 +12,19 @@ export default function Home() {
       <Hello />
       <QuickActions />
 
-      <FadeIn delay={0.1} y={12} duration={0.4}>
-        <div className="mt-8">
+      <div className="mt-6 flex flex-col gap-6 md:mt-7 md:gap-7">
+        <FadeIn delay={0.1} y={12} duration={0.4}>
           <GitHubActivity />
-        </div>
-      </FadeIn>
+        </FadeIn>
 
-      <FadeIn delay={0.15} y={12} duration={0.4}>
-        <div className="mt-7">
+        <FadeIn delay={0.15} y={12} duration={0.4}>
           <RecentMediumPosts />
-        </div>
-      </FadeIn>
+        </FadeIn>
 
-      {/* Contact Section */}
-      <FadeIn delay={0.2} y={12} duration={0.4}>
-        <div className="mt-7">
+        <FadeIn delay={0.2} y={12} duration={0.4}>
           <Socials />
-        </div>
-      </FadeIn>
+        </FadeIn>
+      </div>
     </div>
   )
 }

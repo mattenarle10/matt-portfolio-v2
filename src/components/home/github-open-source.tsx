@@ -58,7 +58,12 @@ export default function GitHubOpenSource() {
           className="quiet-link text-xs"
           aria-label="View all of Matt's AWS pull requests on GitHub"
         >
-          View all <ArrowUpRight size={12} aria-hidden="true" />
+          View all{" "}
+          <ArrowUpRight
+            size={12}
+            className="action-icon-outbound"
+            aria-hidden="true"
+          />
         </a>
       </div>
       {state === "ready" ? (

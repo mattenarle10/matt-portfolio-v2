@@ -65,7 +65,7 @@ export function ChatInput({
           type="button"
           onClick={isLoading ? onStop : handleSend}
           disabled={!isLoading && !message.trim()}
-          className="chat-send-button flex-shrink-0 w-11 h-11 flex items-center justify-center rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="icon-feedback chat-send-button flex-shrink-0 w-11 h-11 flex items-center justify-center rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-opacity duration-150"
           aria-label={isLoading ? "Stop reply" : "Send message"}
         >
           {isLoading ? (

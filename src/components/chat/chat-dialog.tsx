@@ -91,7 +91,7 @@ export function ChatDialog({
                   type="button"
                   onClick={onReset}
                   disabled={isLoading}
-                  className="chat-header-button icon-button disabled:opacity-40"
+                  className="icon-button"
                   aria-label="New chat"
                   title="New chat"
                 >
@@ -101,7 +101,7 @@ export function ChatDialog({
               <button
                 type="button"
                 onClick={onClose}
-                className="chat-header-button icon-button"
+                className="icon-button"
                 aria-label="Close chat"
               >
                 <X size={17} />

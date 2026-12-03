@@ -33,7 +33,7 @@ const Navbar = () => {
         className="hidden md:block w-full z-50 bg-transparent transition-colors duration-300 pt-3 pb-1"
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-14 w-full">
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center h-14 w-full">
             {/* Logo - different image based on theme */}
             <div className="flex items-center flex-none">
               <Link
@@ -64,7 +64,7 @@ const Navbar = () => {
             </div>
 
             {/* Centered Nav Links with animated underline */}
-            <div className="flex-1 flex justify-center items-center gap-2">
+            <div className="flex justify-center items-center gap-2">
               {navLinks.map(({ href, label }) => {
                 const isActive = pathname === href
                 return (
@@ -83,10 +83,10 @@ const Navbar = () => {
                     <Link
                       href={href}
                       aria-current={isActive ? "page" : undefined}
-                      className={`min-h-11 px-3 py-1.5 text-sm font-light inline-flex items-center justify-center relative z-10 transition-all duration-200 ease-out ${
+                      className={`min-h-11 px-3 py-1.5 text-sm font-light inline-flex items-center justify-center relative z-10 transition-colors duration-150 ease-out ${
                         isActive
                           ? "text-black dark:text-white"
-                          : "text-black dark:text-white hover:text-blue-700 dark:hover:text-blue-300 hover:translate-x-0.5"
+                          : "text-black dark:text-white hover:text-blue-700 dark:hover:text-blue-300"
                       }`}
                     >
                       {label}
@@ -97,7 +97,7 @@ const Navbar = () => {
             </div>
 
             {/* Theme Toggle */}
-            <div className="flex items-center flex-none gap-4">
+            <div className="flex items-center justify-self-end gap-3">
               <CommandTrigger compact />
               <ThemeToggle />
             </div>

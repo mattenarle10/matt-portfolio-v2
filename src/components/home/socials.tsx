@@ -53,7 +53,7 @@ const socials: SocialItem[] = [
 export default function Socials() {
   return (
     <section>
-      <div className="mb-2 md:mb-3 flex items-center justify-between">
+      <div className="home-section-header">
         <h2 className="text-base md:text-lg font-light text-black dark:text-white">
           Contact
         </h2>
@@ -67,11 +67,11 @@ export default function Socials() {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="interactive-row group flex items-center gap-2.5 md:gap-3 rounded-sm px-2 py-2 md:px-3 md:py-2.5"
+                className="icon-feedback interactive-row group flex items-center gap-2.5 md:gap-3 rounded-sm px-2 py-2 md:px-3 md:py-2.5"
                 aria-label={item.label}
                 title={item.label}
               >
-                <span className="text-black dark:text-white/60 group-hover:text-black dark:group-hover:text-white transition-colors duration-200">
+                <span className="action-icon text-black dark:text-white/60 group-hover:text-black dark:group-hover:text-white transition-colors duration-150">
                   {item.icon}
                 </span>
                 <span className="min-w-0 flex flex-col leading-tight break-words">

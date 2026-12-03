@@ -51,10 +51,7 @@ export default function Gallery() {
       >
         {images.map((image) => (
           <figure key={image.src} className="gallery-photo">
-            <TiltCard
-              strength={2}
-              className="surface-card aspect-[4/5] overflow-hidden"
-            >
+            <TiltCard className="surface-card aspect-[4/5] overflow-hidden">
               <Image
                 src={image.src}
                 alt={image.alt}

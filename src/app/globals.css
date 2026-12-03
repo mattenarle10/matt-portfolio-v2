@@ -204,9 +204,6 @@ html {
 .chat-hint {
   color: var(--muted);
 }
-.chat-header-button:hover {
-  background: var(--surface-hover);
-}
 .chat-suggestion-button {
   min-height: 44px;
   font-size: 0.875rem;
@@ -257,7 +254,7 @@ html {
   background: var(--foreground);
   color: var(--background);
 }
-.chat-send-button:hover {
+.chat-send-button:enabled:is(:hover, :active) {
   opacity: 0.8;
 }
 .chat-toggle-track-on {
@@ -281,6 +278,10 @@ html {
   color: var(--background);
   border: 1px solid var(--surface-border);
   box-shadow: 0 4px 18px rgb(0 0 0 / 0.15);
+  transition: box-shadow 150ms ease-out;
+}
+.chat-launcher:is(:hover, :active) {
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.25);
 }
 
 /* A little depth, with the same quiet palette. */
@@ -316,6 +317,10 @@ html {
   border: 1px solid var(--control-border);
   border-radius: 999px;
   background: var(--surface-hover);
+  transition: border-color 150ms ease-out;
+}
+.theme-switch:is(:hover, :active) .theme-switch-track {
+  border-color: var(--foreground);
 }
 .theme-switch-knob {
   position: absolute;
@@ -426,18 +431,56 @@ html {
   align-items: center;
   gap: 4px;
   min-height: 44px;
+  border-radius: 4px;
   color: var(--muted);
-  transition: color 180ms;
+  transition: color 150ms ease-out;
 }
 
-.quiet-link:hover {
+.quiet-link:is(:hover, :active) {
   color: var(--accent);
 }
-.quiet-link svg {
-  transition: transform 180ms;
+
+.home-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin-bottom: 8px;
 }
-.quiet-link:hover svg {
-  transform: translate(1px, -1px);
+
+:where(
+  .icon-feedback,
+  .icon-button,
+  .quick-action,
+  .quiet-link,
+  .command-trigger,
+  .command-close
+) {
+  & > :where(svg, .action-icon) {
+    flex-shrink: 0;
+    transition:
+      transform 150ms ease-out,
+      color 150ms ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (
+      prefers-reduced-motion: no-preference
+    ) {
+    &:where(:hover, :focus-visible):not(:disabled) > :where(svg, .action-icon) {
+      transform: translate(var(--action-icon-x, 0px), -1px);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(:active):not(:disabled) > :where(svg, .action-icon) {
+      transform: scale(0.96);
+    }
+  }
+}
+
+.action-icon-outbound {
+  --action-icon-x: 1px;
 }
 
 .quick-actions {
@@ -465,23 +508,19 @@ html {
   color: var(--muted);
   box-shadow: 0 2px 0 rgb(0 0 0 / 0.04);
   transition:
-    transform 180ms,
-    background-color 180ms,
-    color 180ms,
-    box-shadow 180ms;
+    background-color 150ms ease-out,
+    color 150ms ease-out,
+    box-shadow 150ms ease-out;
 }
 
-.quick-action:hover,
-.command-trigger:hover {
+.quick-action:is(:hover, :active),
+.command-trigger:is(:hover, :active) {
   color: var(--foreground);
   background: var(--surface-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 3px 0 rgb(0 0 0 / 0.07);
 }
 
 .quick-action:active,
 .command-trigger:active {
-  transform: translateY(1px);
   box-shadow: none;
 }
 
@@ -502,13 +541,10 @@ kbd {
   padding: 1px 3px;
 }
 .interactive-row {
-  transition:
-    background-color 180ms,
-    transform 180ms;
+  transition: background-color 150ms ease-out;
 }
-.interactive-row:hover {
+.interactive-row:is(:hover, :active) {
   background: var(--surface-hover);
-  transform: translateX(2px);
 }
 
 .activity-card {
@@ -573,10 +609,6 @@ button.activity-cell:focus-visible {
 .activity-key {
   width: 9px;
   height: 9px;
-}
-.icon-button:disabled {
-  opacity: 0.45;
-  cursor: default;
 }
 .activity-skeleton {
   height: 128px;
@@ -661,8 +693,9 @@ button.activity-cell:focus-visible {
   height: 44px;
   flex-shrink: 0;
   border-radius: 4px;
+  transition: background-color 150ms ease-out;
 }
-.command-close:hover {
+.command-close:is(:hover, :active) {
   background: var(--surface-hover);
 }
 [cmdk-list] {
@@ -802,14 +835,8 @@ button.activity-cell:focus-visible {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .quick-action:hover,
-  .command-trigger:hover,
-  .quick-action:active,
-  .command-trigger:active,
-  .interactive-row:hover,
   button.activity-cell:hover,
-  button.activity-cell:focus-visible,
-  .quiet-link:hover svg {
+  button.activity-cell:focus-visible {
     transform: none;
   }
 }
@@ -855,9 +882,13 @@ button.activity-cell:focus-visible {
   min-height: 44px;
   border: 1px solid var(--control-border);
   border-radius: 6px;
-  transition: background-color 150ms;
+  transition: background-color 150ms ease-out;
 }
-.icon-button:hover {
+.icon-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.icon-button:not(:disabled):is(:hover, :active) {
   background: var(--surface-hover);
 }
 .gallery-grid {
@@ -886,15 +917,19 @@ button.activity-cell:focus-visible {
 .project-card h2 {
   overflow-wrap: anywhere;
 }
-.project-card a {
+.project-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
   border-radius: 4px;
+  color: var(--muted);
+  transition:
+    color 150ms ease-out,
+    background-color 150ms ease-out;
 }
-.project-card a:hover {
+.project-action:is(:hover, :active) {
   color: var(--accent);
   background: var(--surface-hover);
 }
@@ -902,10 +937,15 @@ button.activity-cell:focus-visible {
   height: 100%;
 }
 .card-open-link {
+  color: var(--muted);
   border-color: transparent;
   transition:
-    opacity 150ms,
-    background-color 150ms;
+    opacity 150ms ease-out,
+    color 150ms ease-out,
+    background-color 150ms ease-out;
+}
+.card-open-link:is(:hover, :active) {
+  color: var(--accent);
 }
 @media (hover: hover) and (pointer: fine) {
   .card-open-link {
@@ -929,14 +969,12 @@ button.activity-cell:focus-visible {
   align-items: center;
   border-radius: 8px;
   transition:
-    color 180ms,
-    background-color 180ms,
-    transform 180ms;
+    color 150ms ease-out,
+    background-color 150ms ease-out;
 }
-.site-footer a:hover {
+.site-footer a:is(:hover, :active) {
   color: var(--foreground);
   background: var(--surface-hover);
-  transform: translateY(-2px);
 }
 
 @media (max-width: 767px) {
@@ -950,9 +988,6 @@ button.activity-cell:focus-visible {
   .project-card {
     padding: 12px;
   }
-  .project-card h2 {
-    padding-right: 0;
-  }
 }
 @media (max-width: 639px) {
   .gallery-grid {
@@ -965,8 +1000,8 @@ button.activity-cell:focus-visible {
     gap: 20px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .site-footer a:hover {
-    transform: none;
+@media (min-width: 768px) {
+  .home-section-header {
+    margin-bottom: 12px;
   }
 }
