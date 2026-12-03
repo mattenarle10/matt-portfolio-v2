@@ -16,14 +16,14 @@ Open [localhost:3000](http://localhost:3000).
 
 ## Commands
 
-| Script              | Description                              |
-| ------------------- | ---------------------------------------- |
-| `bun run dev`       | Start dev server with Turbopack          |
-| `bun run build`     | Production build                         |
-| `bun run start`     | Start production server                  |
-| `bun run lint`      | Biome check                              |
-| `bun run lint:fix`  | Biome check + auto-fix                   |
-| `bun run format`    | Biome format only                        |
+| Script             | Description                     |
+| ------------------ | ------------------------------- |
+| `bun run dev`      | Start dev server with Turbopack |
+| `bun run build`    | Production build                |
+| `bun run start`    | Start production server         |
+| `bun run lint`     | Biome check                     |
+| `bun run lint:fix` | Biome check + auto-fix          |
+| `bun run format`   | Biome format only               |
 
 ## Env
 

@@ -9,9 +9,17 @@ const organizations = [
   "aws-samples",
   "awsdocs",
 ]
-const query = `author:${author} is:pr is:public (${organizations.map((org) => `org:${org}`).join(" OR ")})`
+const searchFilters = `author:${author} is:pr is:public`
+const organizationFilters = organizations.map((org) => `org:${org}`)
+const advancedQuery = `${searchFilters} (${organizationFilters.join(" OR ")})`
 
-export const openSourceSearchUrl = `https://github.com/search?${new URLSearchParams({ q: query, type: "pullrequests" })}`
+// GitHub's public search page uses repeated org qualifiers for this filter.
+export const openSourceSearchUrl = `https://github.com/search?${new URLSearchParams(
+  {
+    q: `${searchFilters} ${organizationFilters.join(" ")}`,
+    type: "pullrequests",
+  }
+)}`
 
 export const openSourceSchema = z.object({
   contributions: z
@@ -52,7 +60,7 @@ export async function fetchOpenSourceContributions(signal?: AbortSignal) {
     signal: signal ?? AbortSignal.timeout(12000),
   }
   const params = new URLSearchParams({
-    q: query,
+    q: advancedQuery,
     sort: "updated",
     order: "desc",
     per_page: "3",

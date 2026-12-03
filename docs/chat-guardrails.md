@@ -29,13 +29,13 @@ cannot guarantee that already-started provider work incurs no charge.
 
 ## Keeping the knowledge current
 
-| Data | Edit or source | When chat sees updates |
-| --- | --- | --- |
-| Certifications, experience, education, volunteering | `src/constants/portfolio.ts` | After deployment |
-| Projects | `src/constants/projects.ts` | After deployment |
-| Bio, interests, skills, public contact | `src/constants/chat-context.ts` | After deployment |
-| Three recent AWS contributions | Existing GitHub search | Request-driven hourly revalidation |
-| Five recent writing entries | Existing Medium and AWS Builder Center fetchers | Request-driven 30-minute revalidation |
+| Data                                                | Edit or source                                  | When chat sees updates                |
+| --------------------------------------------------- | ----------------------------------------------- | ------------------------------------- |
+| Certifications, experience, education, volunteering | `src/constants/portfolio.ts`                    | After deployment                      |
+| Projects                                            | `src/constants/projects.ts`                     | After deployment                      |
+| Bio, interests, skills, public contact              | `src/constants/chat-context.ts`                 | After deployment                      |
+| Three recent AWS contributions                      | Existing GitHub search                          | Request-driven hourly revalidation    |
+| Five recent writing entries                         | Existing Medium and AWS Builder Center fetchers | Request-driven 30-minute revalidation |
 
 Pages and chat use the same project and About records. For example, changing a
 certification title updates the card and the context together. The chat now

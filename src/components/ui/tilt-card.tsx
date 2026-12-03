@@ -55,9 +55,10 @@ export function TiltCard({
       -1,
       Math.min(1, ((event.clientY - bounds.top) / bounds.height - 0.5) * 2)
     )
-    rotateX.set(-y * strength)
-    rotateY.set(x * strength)
-    lift.set(-1.5)
+    const tiltLimit = Math.min(strength, 1.5)
+    rotateX.set(-y * tiltLimit)
+    rotateY.set(x * tiltLimit)
+    lift.set(-1)
     sheen.set(1)
     lightX.set(50 - x * 35)
     lightY.set(50 - y * 20)

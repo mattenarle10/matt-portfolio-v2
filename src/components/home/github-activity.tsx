@@ -91,7 +91,7 @@ export default function GitHubActivity() {
 
   return (
     <section aria-labelledby="github-heading">
-      <div className="mb-3 flex items-center justify-between">
+      <div className="home-section-header">
         <h2 id="github-heading" className="text-base md:text-lg font-light">
           Activity
         </h2>
@@ -101,7 +101,12 @@ export default function GitHubActivity() {
           rel="noopener noreferrer"
           className="quiet-link text-xs"
         >
-          GitHub <ArrowUpRight size={13} aria-hidden="true" />
+          GitHub{" "}
+          <ArrowUpRight
+            size={13}
+            className="action-icon-outbound"
+            aria-hidden="true"
+          />
         </a>
       </div>
       <TiltCard strength={1.5} className="surface-card activity-card">
@@ -156,10 +161,17 @@ export default function GitHubActivity() {
                           .find((day) => day !== null)
                           ?.date.slice(0, 7)
                       : null
+                  // A label needs three week columns at the graph's minimum width.
+                  const hasLabelRoom =
+                    weekIndex < weeks.length - 2 &&
+                    (weekIndex > 0 ||
+                      weeks[2]
+                        ?.find((day) => day !== null)
+                        ?.date.startsWith(month))
                   return (
                     <div className="activity-week" key={first.date}>
                       <span className="activity-month" aria-hidden="true">
-                        {month !== previous && weekIndex < weeks.length - 2
+                        {month !== previous && hasLabelRoom
                           ? monthFormatter.format(
                               new Date(`${first.date}T00:00:00Z`)
                             )

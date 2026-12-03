@@ -14,7 +14,7 @@ const Footer = () => {
               href="https://github.com/mattenarle10"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
+              className="icon-feedback text-[var(--muted)]"
               aria-label="GitHub"
             >
               <FontAwesomeIcon icon={faGithub} className="w-6 h-6" />
@@ -23,7 +23,7 @@ const Footer = () => {
               href="https://linkedin.com/in/matthew-enarle"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
+              className="icon-feedback text-[var(--muted)]"
               aria-label="LinkedIn"
             >
               <FontAwesomeIcon icon={faLinkedin} className="w-6 h-6" />
@@ -32,7 +32,7 @@ const Footer = () => {
               href="https://instagram.com/mattenarle"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
+              className="icon-feedback text-[var(--muted)]"
               aria-label="Instagram"
             >
               <FontAwesomeIcon icon={faInstagram} className="w-6 h-6" />

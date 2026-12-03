@@ -48,7 +48,7 @@ const RecentMediumPosts = () => {
 
   return (
     <section>
-      <div className="mb-2 md:mb-3 flex items-center justify-between">
+      <div className="home-section-header">
         <h2 className="text-base md:text-lg font-light text-black dark:text-white flex items-center gap-2">
           Writing
           {!isLoading && !error && hasPosts && (
@@ -59,12 +59,13 @@ const RecentMediumPosts = () => {
           )}
         </h2>
         {!isLoading && !error && hasPosts && (
-          <Link
-            href="/writing"
-            className="text-xs text-black dark:text-white/70 hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-1 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 rounded-sm transition-all duration-200 ease-out hover:translate-x-0.5"
-          >
+          <Link href="/writing" className="quiet-link text-xs">
             See all
-            <ArrowUpRight className="h-3 w-3" />
+            <ArrowUpRight
+              size={13}
+              className="action-icon-outbound"
+              aria-hidden="true"
+            />
           </Link>
         )}
       </div>
@@ -111,7 +112,7 @@ const RecentMediumPosts = () => {
                         </div>
                       )}
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm md:text-base font-light text-black dark:text-white truncate group-hover:underline group-hover:translate-x-0.5 transition-transform duration-200 ease-out">
+                        <p className="text-sm md:text-base font-light text-black dark:text-white truncate group-hover:underline">
                           {post.title}
                         </p>
                         <p className="mt-0.5 text-xs text-black dark:text-white/70">
@@ -125,7 +126,7 @@ const RecentMediumPosts = () => {
 
               <Link
                 href="/writing"
-                className="group mt-2 -mx-2.5 md:-mx-3 -mb-2.5 md:-mb-3 px-2.5 md:px-3 py-2 flex items-center justify-center gap-1.5 border-t border-black/[0.06] dark:border-white/[0.06] text-xs font-light text-black/70 dark:text-white/70 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 transition-colors duration-200"
+                className="icon-feedback mt-2 -mx-2.5 md:-mx-3 -mb-2.5 md:-mb-3 px-2.5 md:px-3 min-h-11 flex items-center justify-center gap-1.5 border-t border-[var(--surface-border)] text-xs font-light text-[var(--muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--accent)] focus-visible:outline-offset-[-3px] transition-colors duration-150"
               >
                 <span>View all</span>
                 <span className="font-mono tabular-nums">
@@ -133,7 +134,11 @@ const RecentMediumPosts = () => {
                   {total >= MEDIUM_RSS_CAP && "+"}
                 </span>
                 <span>articles</span>
-                <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight
+                  size={12}
+                  className="action-icon-outbound"
+                  aria-hidden="true"
+                />
               </Link>
             </>
           )}

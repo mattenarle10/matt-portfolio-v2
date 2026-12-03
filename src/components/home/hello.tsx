@@ -46,35 +46,39 @@ const Hello = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.18, duration: 0.4 }}
           >
-            <motion.a
+            <a
               href="https://github.com/mattenarle10"
-              className="text-black hover:text-gray-600 dark:text-gray-300 dark:hover:text-gray-100 font-light text-sm md:text-base border-b border-transparent hover:border-gray-600 dark:hover:border-gray-300 pb-0.5 transition-all duration-200 flex items-center gap-0.5 md:gap-1"
-              whileHover={{ scale: 1.03 }}
-              transition={{ type: "spring", stiffness: 400, damping: 10 }}
+              className="quiet-link font-light text-sm md:text-base"
               target="_blank"
               rel="noopener noreferrer"
             >
               GitHub
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </motion.a>
-            <motion.a
+              <ArrowUpRight
+                size={14}
+                className="action-icon-outbound"
+                aria-hidden="true"
+              />
+            </a>
+            <a
               href="/resume.pdf"
-              className="text-black hover:text-gray-600 dark:text-gray-300 dark:hover:text-gray-100 font-light text-sm md:text-base border-b border-transparent hover:border-gray-600 dark:hover:border-gray-300 pb-0.5 transition-all duration-200 flex items-center gap-0.5 md:gap-1"
-              whileHover={{ scale: 1.03 }}
-              transition={{ type: "spring", stiffness: 400, damping: 10 }}
+              className="quiet-link font-light text-sm md:text-base"
               target="_blank"
               rel="noopener noreferrer"
             >
               Resume
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </motion.a>
+              <ArrowUpRight
+                size={14}
+                className="action-icon-outbound"
+                aria-hidden="true"
+              />
+            </a>
           </motion.div>
         </div>
 
         {/* Square Profile Image */}
         <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{
             delay: 0.05,
             duration: 0.6,
@@ -83,10 +87,7 @@ const Hello = () => {
           }}
           className="relative w-24 h-24 md:w-36 md:h-36 flex-shrink-0"
         >
-          <TiltCard
-            strength={4}
-            className="profile-card relative w-full h-full"
-          >
+          <TiltCard className="profile-card relative w-full h-full">
             <div className="hidden md:block absolute inset-0 rounded-md md:rounded-lg image-backdrop translate-x-1.5 translate-y-1.5 md:translate-x-2 md:translate-y-2 rotate-[1.5deg] z-0 pointer-events-none select-none outline-none" />
             {/* Foreground image card */}
             <div className="profile-card-front relative z-10 w-full h-full overflow-hidden rounded-md md:rounded-lg border image-border ring-0 outline-none">

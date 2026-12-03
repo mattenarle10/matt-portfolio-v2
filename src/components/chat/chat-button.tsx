@@ -14,10 +14,8 @@ export function ChatButton({ isOpen, onClick }: ChatButtonProps) {
       type="button"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      whileHover={{ y: -2 }}
-      whileTap={{ scale: 0.96 }}
       onClick={onClick}
-      className="chat-launcher fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full flex items-center justify-center"
+      className="icon-feedback chat-launcher fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full flex items-center justify-center"
       aria-label={isOpen ? "Close chat" : "Open chat"}
       aria-haspopup="dialog"
       aria-expanded={isOpen}

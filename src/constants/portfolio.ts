@@ -8,6 +8,12 @@ type Certification = {
 
 export const certifications: Certification[] = [
   {
+    title: "GitLab Certified Fundamentals Associate",
+    issuer: "GitLab",
+    image: "/about/gitlab-certified-fundamentals-associate.png",
+    url: "https://www.credly.com/badges/ba6f0669-b245-4e7d-b273-5d563b873fb3",
+  },
+  {
     title: "AWS Certified Solutions Architect - Associate",
     issuer: "Amazon Web Services",
     period: "Issued: Nov 2026",

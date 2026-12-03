@@ -12,7 +12,11 @@ export function QuickActions() {
       <Link href="/projects" className="quick-action">
         <Folder size={14} aria-hidden="true" />
         Projects
-        <ArrowUpRight size={12} aria-hidden="true" />
+        <ArrowUpRight
+          size={12}
+          className="action-icon-outbound"
+          aria-hidden="true"
+        />
       </Link>
       <button type="button" className="quick-action" onClick={openChat}>
         <MessageCircle size={14} aria-hidden="true" />
