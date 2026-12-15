@@ -8,6 +8,13 @@ type Certification = {
 
 export const certifications: Certification[] = [
   {
+    title: "AWS Certified Developer - Associate",
+    issuer: "Amazon Web Services",
+    period: "Issued: Dec 2026 • Expires: Dec 2029",
+    image: "/about/aws-certified-developer-associate.png",
+    url: "https://www.credly.com/org/amazon-web-services/badge/aws-certified-developer-associate",
+  },
+  {
     title: "GitLab Certified Fundamentals Associate",
     issuer: "GitLab",
     image: "/about/gitlab-certified-fundamentals-associate.png",
