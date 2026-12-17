@@ -8,6 +8,13 @@ type Certification = {
 
 export const certifications: Certification[] = [
   {
+    title: "GitLab Certified Agile Portfolio Management Associate",
+    issuer: "GitLab",
+    period: "Issued: Dec 17, 2026",
+    image: "/about/gitlab-certified-agile-portfolio-management-associate.png",
+    url: "https://www.credly.com/badges/a2192c57-0183-405c-86fe-bbcd795c489a",
+  },
+  {
     title: "AWS Certified Developer - Associate",
     issuer: "Amazon Web Services",
     period: "Issued: Dec 2026 • Expires: Dec 2029",
@@ -17,6 +24,7 @@ export const certifications: Certification[] = [
   {
     title: "GitLab Certified Fundamentals Associate",
     issuer: "GitLab",
+    period: "Issued: Nov 2026",
     image: "/about/gitlab-certified-fundamentals-associate.png",
     url: "https://www.credly.com/badges/ba6f0669-b245-4e7d-b273-5d563b873fb3",
   },
@@ -30,6 +38,7 @@ export const certifications: Certification[] = [
   {
     title: "GitLab Solutions Architect Core Verified Associate",
     issuer: "GitLab",
+    period: "Issued: Nov 2026",
     image: "/about/gitlab-solutions-architect-core-verified-associate.png",
     url: "https://www.credly.com/badges/9f1e71f0-9055-4f79-8eb4-5444a8da65fc",
   },
