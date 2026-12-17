@@ -3,17 +3,48 @@
 import { motion } from "framer-motion"
 import { ExternalLink } from "lucide-react"
 import Image from "next/image"
+import { useState } from "react"
 import { TiltCard } from "@/components/ui/tilt-card"
 import { certifications } from "@/constants/portfolio"
 
+const certificationFilters = [
+  { label: "All", issuer: null },
+  { label: "GitLab", issuer: "GitLab" },
+  { label: "AWS", issuer: "Amazon Web Services" },
+] as const
+
 export default function Certifications() {
+  const [issuer, setIssuer] =
+    useState<(typeof certificationFilters)[number]["issuer"]>(null)
+  const visibleCertifications = issuer
+    ? certifications.filter((cert) => cert.issuer === issuer)
+    : certifications
+
   return (
     <section className="mb-10">
-      <h2 className="text-base font-medium mb-4 tracking-wide">
-        Certifications
-      </h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
-        {certifications.map((cert, index) => (
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <h2 className="text-base font-medium tracking-wide">Certifications</h2>
+        <fieldset className="flex min-w-0 gap-1 rounded-lg border border-[var(--surface-border)] bg-[var(--surface)] p-1">
+          <legend className="sr-only">Filter certifications</legend>
+          {certificationFilters.map((filter) => (
+            <button
+              key={filter.label}
+              type="button"
+              aria-pressed={issuer === filter.issuer}
+              aria-controls="certification-cards"
+              onClick={() => setIssuer(filter.issuer)}
+              className="min-h-11 min-w-11 rounded-md px-3 text-xs font-medium text-[var(--muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)] aria-pressed:bg-[var(--surface-hover)] aria-pressed:text-[var(--foreground)]"
+            >
+              {filter.label}
+            </button>
+          ))}
+        </fieldset>
+      </div>
+      <div
+        id="certification-cards"
+        className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4"
+      >
+        {visibleCertifications.map((cert, index) => (
           <motion.div
             key={cert.title}
             initial={{ opacity: 0, y: 10 }}

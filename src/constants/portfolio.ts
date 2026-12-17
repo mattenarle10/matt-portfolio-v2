@@ -17,7 +17,7 @@ export const certifications: Certification[] = [
   {
     title: "AWS Certified Developer - Associate",
     issuer: "Amazon Web Services",
-    period: "Issued: Dec 2026 • Expires: Dec 2029",
+    period: "Issued: Dec 2026",
     image: "/about/aws-certified-developer-associate.png",
     url: "https://www.credly.com/org/amazon-web-services/badge/aws-certified-developer-associate",
   },
@@ -52,7 +52,7 @@ export const certifications: Certification[] = [
   {
     title: "AWS Certified Cloud Practitioner",
     issuer: "Amazon Web Services",
-    period: "Issued: Nov 2025 • Expires: Nov 2028",
+    period: "Issued: Nov 2025",
     image: "/about/aws-cloud-practitioner.png",
     url: "https://www.credly.com/badges/d70e4cfb-6e4e-4274-8e94-9d2e03c65871/public_url",
   },
