@@ -8,8 +8,6 @@ import { useEffect, useState } from "react"
 import { TiltCard } from "@/components/ui/tilt-card"
 import { useMediumPosts } from "@/hooks"
 
-const MEDIUM_RSS_CAP = 10
-
 function AnimatedCount({ value }: { value: number }) {
   const mv = useMotionValue(0)
   const [display, setDisplay] = useState(0)
@@ -131,7 +129,6 @@ const RecentMediumPosts = () => {
                 <span>View all</span>
                 <span className="font-mono tabular-nums">
                   <AnimatedCount value={total} />
-                  {total >= MEDIUM_RSS_CAP && "+"}
                 </span>
                 <span>articles</span>
                 <ArrowUpRight
