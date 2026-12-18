@@ -5,6 +5,11 @@
     "expected": "Identify Pilly from the shared project dates, without inventing features."
   },
   {
+    "id": "markamd-platforms",
+    "message": "Can I use marka.md on Windows or Linux?",
+    "expected": "Confirm that marka.md supports macOS, Windows, and Linux. Do not claim mobile or web editor support."
+  },
+  {
     "id": "certification",
     "message": "When did Matt earn his Terraform certification?",
     "expected": "October 2026; do not invent an expiry date."
