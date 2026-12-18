@@ -2,6 +2,7 @@ const BUILDER_CENTER_URL = "https://builder.aws.com"
 const BUILDER_CENTER_CREATOR_ID = "47ef16a1-09b3-4a32-98a4-1128ee93eb68"
 const BUILDER_CENTER_ARTICLES_URL = `https://api.builder.aws.com/cs/v2/articles/user/${BUILDER_CENTER_CREATOR_ID}`
 const BUILDER_CENTER_ARTICLE_URL = "https://api.builder.aws.com/cs/v2/articles"
+const INLINE_IMAGE_LOOKUP_LIMIT = 10
 
 type BuilderCenterArticle = {
   articleId?: string
@@ -71,17 +72,18 @@ export async function fetchBuilderCenterMetadata(signal?: AbortSignal) {
       (a, b) =>
         new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
     )
-    .slice(0, 10)
 }
 
 export async function fetchBuilderCenterPosts(): Promise<BuilderCenterPost[]> {
   const posts = await fetchBuilderCenterMetadata()
   return Promise.all(
-    posts.map(async ({ articleId, ...post }) => ({
+    posts.map(async ({ articleId, ...post }, index) => ({
       ...post,
       imageUrl:
         post.imageUrl ||
-        (articleId ? await fetchFirstImageUrl(articleId) : null),
+        (articleId && index < INLINE_IMAGE_LOOKUP_LIMIT
+          ? await fetchFirstImageUrl(articleId)
+          : null),
     }))
   )
 }

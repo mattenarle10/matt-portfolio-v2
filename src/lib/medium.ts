@@ -1,3 +1,5 @@
+import { mediumArchive } from "@/constants/medium-archive"
+
 const MEDIUM_FEED_URL = "https://medium.com/feed/@mattenarle"
 
 export type MediumPost = {
@@ -99,4 +101,26 @@ export async function fetchMediumPosts(signal?: AbortSignal) {
   })
   if (!response.ok) throw new Error("Medium feed unavailable")
   return parseMediumFeed(await response.text())
+}
+
+function storyKey(url: string) {
+  const canonical = url.split(/[?#]/, 1)[0]
+  return canonical.match(/[-/]([a-f\d]{12})$/i)?.[1] ?? canonical
+}
+
+export function mergeMediumArchive(recentPosts: MediumPost[]): MediumPost[] {
+  const posts = new Map<string, MediumPost>()
+  for (const post of mediumArchive) {
+    posts.set(storyKey(post.url), { ...post, excerpt: null })
+  }
+  for (const post of recentPosts) {
+    const key = storyKey(post.url)
+    posts.set(key, {
+      ...post,
+      imageUrl: post.imageUrl ?? posts.get(key)?.imageUrl ?? null,
+    })
+  }
+  return Array.from(posts.values()).sort(
+    (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)
+  )
 }
