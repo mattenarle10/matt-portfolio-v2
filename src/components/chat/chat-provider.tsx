@@ -20,6 +20,14 @@ const ChatDialog = dynamic(
 )
 
 function getSuggestedPrompts(pathname: string): string[] {
+  if (pathname === "/oss") {
+    return [
+      "What has Matt shipped in AWS CDK?",
+      "Which projects does Matt maintain?",
+      "How many PRs has Matt merged?",
+    ]
+  }
+
   if (pathname.startsWith("/projects")) {
     return [
       "Which of Matt's projects best shows his cloud skills?",

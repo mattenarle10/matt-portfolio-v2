@@ -1,3 +1,4 @@
+import { featured, marka, summary, verified } from "@/lib/oss"
 import {
   certifications,
   education,
@@ -21,7 +22,20 @@ export function getPortfolioContext() {
     name: "Matt Enarle",
     bio: "Cloud engineer, endurance athlete, MBA student, and startup builder. A fan of @heartescaro.",
     contact: "matthew.enarle@outlook.com",
-    pages: { about: "/about", projects: "/projects", writing: "/writing" },
+    pages: {
+      about: "/about",
+      projects: "/projects",
+      writing: "/writing",
+      openSource: "/oss",
+    },
+    openSource: {
+      verified,
+      scope:
+        "Selected public projects outside Matt's account. Open includes drafts. Merge counts cover only PRs Matt authored.",
+      ...summary,
+      featured: featured.map(({ description, url }) => ({ description, url })),
+      maintainedProject: { name: "marka.md", ...marka },
+    },
     experiences,
     education,
     volunteering: volunteering.map(({ image: _image, ...role }) => role),

@@ -229,6 +229,13 @@ export default function RootLayout({
                   {
                     "@type": "SiteNavigationElement",
                     position: 4,
+                    name: "Open source",
+                    description: "AWS contributions and community reviews",
+                    url: "https://mattenarle.com/oss",
+                  },
+                  {
+                    "@type": "SiteNavigationElement",
+                    position: 5,
                     name: "Writing",
                     description: "Articles, notes, and learnings",
                     url: "https://mattenarle.com/writing",
