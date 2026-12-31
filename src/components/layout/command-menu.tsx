@@ -10,6 +10,7 @@ import {
   Copy,
   FileText,
   Folder,
+  GitMerge,
   Home,
   Mail,
   MessageCircle,
@@ -142,6 +143,12 @@ export function CommandMenuProvider({ children }: { children: ReactNode }) {
       href: "/projects",
       icon: Folder,
       description: "Things I've built",
+    },
+    {
+      label: "Open source",
+      href: "/oss",
+      icon: GitMerge,
+      description: "OSS contributions, pull requests and reviews",
     },
     {
       label: "Writing",

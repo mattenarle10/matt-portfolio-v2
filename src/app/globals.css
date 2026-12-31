@@ -859,7 +859,7 @@ button.activity-cell:focus-visible {
 }
 .mobile-links {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 4rem), 1fr));
+  grid-template-columns: 1fr 1fr 1.3fr 0.8fr 1.2fr;
   gap: 4px;
   margin-block: 8px;
   color: var(--muted);

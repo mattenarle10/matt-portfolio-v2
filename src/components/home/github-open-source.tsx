@@ -49,7 +49,7 @@ export default function GitHubOpenSource() {
     >
       <div className="flex items-center justify-between gap-3">
         <h3 id="open-source-heading" className="text-xs font-medium">
-          Recent activity
+          Recent AWS PRs
         </h3>
         <a
           href={openSourceSearchUrl}

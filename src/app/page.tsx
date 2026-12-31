@@ -1,6 +1,7 @@
 import GitHubActivity from "@/components/home/github-activity"
 import Hello from "@/components/home/hello"
 import RecentMediumPosts from "@/components/home/medium"
+import OssSummary from "@/components/home/oss-summary"
 import { QuickActions } from "@/components/home/quick-actions"
 import Socials from "@/components/home/socials"
 import { FadeIn } from "@/components/ui"
@@ -18,6 +19,9 @@ export default function Home() {
         </FadeIn>
 
         <FadeIn delay={0.15} y={12} duration={0.4}>
+          <OssSummary />
+        </FadeIn>
+        <FadeIn delay={0.18}>
           <RecentMediumPosts />
         </FadeIn>
 
